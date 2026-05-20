@@ -52,7 +52,7 @@ namespace SistemaExpresiones.Logica
             return new ResultadoParseo
             {
                 Exitoso = false,
-                Mensaje = "Error: " + descripcion,
+                Mensaje = descripcion,
                 Arbol   = null
             };
         }

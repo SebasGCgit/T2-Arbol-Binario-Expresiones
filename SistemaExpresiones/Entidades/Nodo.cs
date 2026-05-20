@@ -7,7 +7,7 @@
 // Puedes agregar propiedades o métodos si los necesitas,
 // pero NO cambies los nombres que ya están aquí porque
 // el resto del proyecto los usa.
-// ============================================================
+// =============================================================
 
 namespace SistemaExpresiones.Entidades
 {

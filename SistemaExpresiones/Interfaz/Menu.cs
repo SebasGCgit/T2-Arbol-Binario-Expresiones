@@ -84,6 +84,7 @@ namespace SistemaExpresiones.Interfaz
                         break;
                     default:
                         Consola.EscribirError("Opción no válida. Intente de nuevo.");
+                        Consola.Pausa();
                         break;
 
                     // TODO — Agrega más casos según las opciones que diseñes:

@@ -48,9 +48,9 @@ namespace SistemaExpresiones.Interfaz
 
         public Menu()
         {
-            _arbol          = new ArbolExpresion();
+            _arbol = new ArbolExpresion();
             _expresionActual = "";
-            _parser         = new Parser();
+            _parser = new Parser();
         }
 
         // ==========================================================
@@ -84,15 +84,16 @@ namespace SistemaExpresiones.Interfaz
                         break;
                     default:
                         Consola.EscribirError("Opción no válida. Intente de nuevo.");
+                        Consola.Pausa();
                         break;
 
-                    // TODO — Agrega más casos según las opciones que diseñes:
-                    // case "4": ConvertirPrefija();  break;
-                    // case "5": ConvertirPostfija(); break;
-                    // case "6": MostrarAltura();     break;
-                    // case "7": MostrarEstadisticas(); break;
-                    // case "8": MostrarHistorial();  break;
-                    // case "9": MostrarAyuda();      break;
+                        // TODO — Agrega más casos según las opciones que diseñes:
+                        // case "4": ConvertirPrefija();  break;
+                        // case "5": ConvertirPostfija(); break;
+                        // case "6": MostrarAltura();     break;
+                        // case "7": MostrarEstadisticas(); break;
+                        // case "8": MostrarHistorial();  break;
+                        // case "9": MostrarAyuda();      break;
                 }
             }
         }
@@ -146,7 +147,7 @@ namespace SistemaExpresiones.Interfaz
 
             if (resultado.Exitoso)
             {
-                _arbol           = resultado.Arbol;
+                _arbol = resultado.Arbol;
                 _expresionActual = expresion;
                 Consola.EscribirExito(resultado.Mensaje);
 

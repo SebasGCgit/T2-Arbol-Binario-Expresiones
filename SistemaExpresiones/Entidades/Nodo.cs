@@ -1,34 +1,41 @@
-// ============================================================
-// INTEGRANTE 2 — Encargado del Árbol Binario
-// CARPETA: Entidades/
-// ARCHIVO: Nodo.cs
-//
-// Esta clase representa un nodo del árbol binario.
-// Puedes agregar propiedades o métodos si los necesitas,
-// pero NO cambies los nombres que ya están aquí porque
-// el resto del proyecto los usa.
-// ============================================================
+using System;
 
 namespace SistemaExpresiones.Entidades
 {
     public class Nodo
     {
-        // Valor del nodo: puede ser un número ("5") o un operador ("+")
         public string Valor { get; set; }
-
-        // Hijo izquierdo y derecho del árbol
         public Nodo Izquierdo { get; set; }
-        public Nodo Derecho   { get; set; }
+        public Nodo Derecho { get; set; }
 
-        // Un nodo es hoja si no tiene hijos (es un operando/número)
         public bool EsHoja => Izquierdo == null && Derecho == null;
+        public bool EsInterno => !EsHoja;
+        public bool TieneDosHijos => Izquierdo != null && Derecho != null;
 
-        // Constructor
+        // Crea un nodo sin hijos.
         public Nodo(string valor)
         {
-            Valor     = valor;
+            if (string.IsNullOrWhiteSpace(valor))
+            {
+                throw new ArgumentException("El valor del nodo no puede estar vacío.");
+            }
+
+            Valor = valor;
             Izquierdo = null;
-            Derecho   = null;
+            Derecho = null;
+        }
+
+        // Crea un nodo con hijo izquierdo y derecho.
+        public Nodo(string valor, Nodo izquierdo, Nodo derecho)
+        {
+            if (string.IsNullOrWhiteSpace(valor))
+            {
+                throw new ArgumentException("El valor del nodo no puede estar vacío.");
+            }
+
+            Valor = valor;
+            Izquierdo = izquierdo;
+            Derecho = derecho;
         }
     }
 }

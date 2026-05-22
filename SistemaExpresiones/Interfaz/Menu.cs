@@ -3,34 +3,40 @@ using SistemaExpresiones.Estructuras;
 using SistemaExpresiones.Logica;
 using System;
 
+using System;
+using SistemaExpresiones.Estructuras;
+
+using System;
+using SistemaExpresiones.Estructuras;
+
 namespace SistemaExpresiones.Interfaz
 {
     public class Menu
     {
-        // Árbol actual cargado en el sistema
+        // ==========================================================
+        // ATRIBUTOS
+        // ==========================================================
         private ArbolExpresion _arbol;
-
-        // Expresión actual en texto
         private string _expresionActual;
-
-        // Parser
         private Parser _parser;
 
-        // ==========================================================
-        // HISTORIAL DE EXPRESIONES
-        // ==========================================================
-        private string[] _historial = new string[50];
-        private int _cantidadHistorial = 0;
+        // LISTA ENLAZADA PARA HISTORIAL
+        private ListaHistorial _historial;
 
+        // ==========================================================
+        // CONSTRUCTOR
+        // ==========================================================
         public Menu()
         {
             _arbol = new ArbolExpresion();
             _expresionActual = "";
             _parser = new Parser();
+
+            _historial = new ListaHistorial();
         }
 
         // ==========================================================
-        // MÉTODO PRINCIPAL
+        // EJECUTAR MENÚ
         // ==========================================================
         public void Ejecutar()
         {
@@ -57,20 +63,36 @@ namespace SistemaExpresiones.Interfaz
                         break;
 
                     case "4":
-                        MostrarHistorial();
+                        MostrarPrefija();
                         break;
 
                     case "5":
+                        MostrarPostfija();
+                        break;
+
+                    case "6":
+                        MostrarAltura();
+                        break;
+
+                    case "7":
+                        MostrarEstadisticas();
+                        break;
+
+                    case "8":
+                        MostrarHistorial();
+                        break;
+
+                    case "9":
                         MostrarAyuda();
                         break;
 
                     case "0":
                         continuar = false;
-                        Consola.Escribir("Hasta luego.");
+                        Consola.EscribirExito("Hasta luego.");
                         break;
 
                     default:
-                        Consola.EscribirError("Opción no válida.");
+                        Consola.EscribirError("Opción inválida.");
                         break;
                 }
             }
@@ -83,11 +105,11 @@ namespace SistemaExpresiones.Interfaz
         {
             Consola.LimpiarPantalla();
 
-            Consola.EscribirTitulo("SISTEMA DE EXPRESIONES MATEMÁTICAS");
+            Consola.EscribirTitulo("SISTEMA DE EXPRESIONES");
 
             if (_expresionActual != "")
             {
-                Consola.Escribir("Expresión actual: " + _expresionActual);
+                Consola.EscribirInfo("Expresión actual: " + _expresionActual);
             }
 
             Consola.EscribirSeparador();
@@ -95,8 +117,12 @@ namespace SistemaExpresiones.Interfaz
             Consola.Escribir("[1] Ingresar expresión");
             Consola.Escribir("[2] Mostrar árbol");
             Consola.Escribir("[3] Evaluar expresión");
-            Consola.Escribir("[4] Mostrar historial");
-            Consola.Escribir("[5] Ayuda");
+            Consola.Escribir("[4] Convertir a notación Prefija");
+            Consola.Escribir("[5] Convertir a notación Postfija");
+            Consola.Escribir("[6] Mostrar altura del árbol");
+            Consola.Escribir("[7] Mostrar estadísticas");
+            Consola.Escribir("[8] Ver historial");
+            Consola.Escribir("[9] Ayuda");
             Consola.Escribir("[0] Salir");
 
             Consola.EscribirSeparador();
@@ -113,9 +139,7 @@ namespace SistemaExpresiones.Interfaz
 
             Consola.EscribirTitulo("INGRESAR EXPRESIÓN");
 
-            Console.Write("Ingrese la expresión: ");
-
-            string expresion = Console.ReadLine();
+            string expresion = Consola.LeerTexto("Ingrese la expresión: ");
 
             ResultadoParseo resultado = _parser.Parsear(expresion);
 
@@ -124,11 +148,9 @@ namespace SistemaExpresiones.Interfaz
                 _arbol = resultado.Arbol;
                 _expresionActual = expresion;
 
-                Consola.EscribirExito(resultado.Mensaje);
+                _historial.Agregar(expresion);
 
-                // Guardar en historial
-                _historial[_cantidadHistorial] = expresion;
-                _cantidadHistorial++;
+                Consola.EscribirExito("Expresión agregada correctamente.");
             }
             else
             {
@@ -154,17 +176,13 @@ namespace SistemaExpresiones.Interfaz
                 return;
             }
 
-            Consola.Escribir("Expresión: " + _expresionActual);
-
-            Consola.EscribirSeparador();
-
             MostrarNodo(_arbol.Raiz, 0);
 
             Consola.Pausa();
         }
 
         // ==========================================================
-        // MOSTRAR NODO (RECURSIVO)
+        // MOSTRAR NODOS
         // ==========================================================
         private void MostrarNodo(Nodo nodo, int nivel)
         {
@@ -201,30 +219,105 @@ namespace SistemaExpresiones.Interfaz
                 return;
             }
 
-            Consola.Escribir("Expresión: " + _expresionActual);
+            double resultado = _arbol.Evaluar();
 
-            Consola.EscribirSeparador();
+            Consola.EscribirExito("Resultado: " + resultado);
 
-            try
+            Consola.Pausa();
+        }
+
+        // ==========================================================
+        // MOSTRAR PREFIJA
+        // ==========================================================
+        private void MostrarPrefija()
+        {
+            Consola.LimpiarPantalla();
+
+            Consola.EscribirTitulo("NOTACIÓN PREFIJA");
+
+            if (_arbol == null || _arbol.EstaVacio())
             {
-                double resultado = _arbol.Evaluar();
-
-                Consola.EscribirExito("Resultado: " + resultado);
+                Consola.EscribirError("No hay expresión.");
             }
-            catch (DivideByZeroException)
+            else
             {
-                Consola.EscribirError("División por cero.");
-            }
-            catch (NotImplementedException)
-            {
-                Consola.EscribirError("El método Evaluar() no está implementado.");
+                Consola.Escribir(_arbol.ObtenerPrefija());
             }
 
             Consola.Pausa();
         }
 
         // ==========================================================
-        // MOSTRAR HISTORIAL
+        // MOSTRAR POSTFIJA
+        // ==========================================================
+        private void MostrarPostfija()
+        {
+            Consola.LimpiarPantalla();
+
+            Consola.EscribirTitulo("NOTACIÓN POSTFIJA");
+
+            if (_arbol == null || _arbol.EstaVacio())
+            {
+                Consola.EscribirError("No hay expresión.");
+            }
+            else
+            {
+                Consola.Escribir(_arbol.ObtenerPostfija());
+            }
+
+            Consola.Pausa();
+        }
+
+        // ==========================================================
+        // MOSTRAR ALTURA
+        // ==========================================================
+        private void MostrarAltura()
+        {
+            Consola.LimpiarPantalla();
+
+            Consola.EscribirTitulo("ALTURA DEL ÁRBOL");
+
+            if (_arbol == null || _arbol.EstaVacio())
+            {
+                Consola.EscribirError("No hay expresión.");
+            }
+            else
+            {
+                Consola.EscribirInfo("Altura: " + _arbol.ObtenerAltura());
+            }
+
+            Consola.Pausa();
+        }
+
+        // ==========================================================
+        // ESTADÍSTICAS
+        // ==========================================================
+        private void MostrarEstadisticas()
+        {
+            Consola.LimpiarPantalla();
+
+            Consola.EscribirTitulo("ESTADÍSTICAS");
+
+            if (_arbol == null || _arbol.EstaVacio())
+            {
+                Consola.EscribirError("No hay expresión.");
+            }
+            else
+            {
+                Consola.Escribir("Expresión: " + _expresionActual);
+
+                Consola.EscribirSeparador();
+
+                Consola.Escribir("Prefija: " + _arbol.ObtenerPrefija());
+                Consola.Escribir("Postfija: " + _arbol.ObtenerPostfija());
+                Consola.Escribir("Altura: " + _arbol.ObtenerAltura());
+            }
+
+            Consola.Pausa();
+        }
+
+        // ==========================================================
+        // HISTORIAL
         // ==========================================================
         private void MostrarHistorial()
         {
@@ -232,16 +325,13 @@ namespace SistemaExpresiones.Interfaz
 
             Consola.EscribirTitulo("HISTORIAL");
 
-            if (_cantidadHistorial == 0)
+            if (_historial.EstaVacia())
             {
-                Consola.EscribirError("No hay expresiones guardadas.");
+                Consola.EscribirError("No hay historial.");
             }
             else
             {
-                for (int i = 0; i < _cantidadHistorial; i++)
-                {
-                    Consola.Escribir((i + 1) + ". " + _historial[i]);
-                }
+                _historial.Mostrar();
             }
 
             Consola.Pausa();
@@ -256,20 +346,17 @@ namespace SistemaExpresiones.Interfaz
 
             Consola.EscribirTitulo("AYUDA");
 
-            Consola.Escribir("Este sistema permite:");
-            Consola.Escribir("");
-
-            Consola.Escribir("• Ingresar expresiones matemáticas");
-            Consola.Escribir("• Mostrar árboles binarios");
-            Consola.Escribir("• Evaluar expresiones");
-            Consola.Escribir("• Guardar historial");
-
-            Consola.Escribir("");
             Consola.Escribir("Ejemplos válidos:");
+            Consola.Escribir("");
 
-            Consola.Escribir("  2+3");
-            Consola.Escribir("  (4*5)+8");
-            Consola.Escribir("  10/(2+3)");
+            Consola.Escribir("2+3");
+            Consola.Escribir("(4*5)+8");
+            Consola.Escribir("10/(2+3)");
+
+            Consola.Escribir("");
+
+            Consola.Escribir("Operadores:");
+            Consola.Escribir("+  -  *  /");
 
             Consola.Pausa();
         }

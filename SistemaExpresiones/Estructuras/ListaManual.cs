@@ -23,12 +23,12 @@ namespace SistemaExpresiones.Estructuras
     // -----------------------------------------------------------
     internal class NodoCadena
     {
-        public string     Valor;
+        public string Valor;
         public NodoCadena Siguiente;
 
         public NodoCadena(string valor)
         {
-            Valor     = valor;
+            Valor = valor;
             Siguiente = null;
         }
     }
@@ -39,11 +39,11 @@ namespace SistemaExpresiones.Estructuras
     public class ListaManual
     {
         private NodoCadena cabeza;
-        private int        cantidad;
+        private int cantidad;
 
         public ListaManual()
         {
-            cabeza   = null;
+            cabeza = null;
             cantidad = 0;
         }
 
@@ -53,6 +53,11 @@ namespace SistemaExpresiones.Estructuras
         public void Agregar(string valor)
         {
             NodoCadena nuevoNodo = new NodoCadena(valor);
+
+            if (string.IsNullOrWhiteSpace(valor))
+            {
+                return;
+            }
 
             if (EstaVacia())
             {
@@ -115,7 +120,7 @@ namespace SistemaExpresiones.Estructuras
         // --------------------------------------------------
         public void Limpiar()
         {
-            cabeza   = null;
+            cabeza = null;
             cantidad = 0;
         }
 
@@ -129,7 +134,7 @@ namespace SistemaExpresiones.Estructuras
             if (EstaVacia())
                 return "(vacía)";
 
-            string resultado  = "";
+            string resultado = "";
             NodoCadena actual = cabeza;
 
             while (actual != null)

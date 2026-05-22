@@ -13,22 +13,32 @@ namespace SistemaExpresiones.Entidades
 {
     public class Nodo
     {
-        // Valor del nodo: puede ser un número ("5") o un operador ("+")
+        // Valor del nodo: puede ser un número ("5") o un operador ("+").
         public string Valor { get; set; }
 
-        // Hijo izquierdo y derecho del árbol
+        // Referencias a los hijos del árbol binario.
         public Nodo Izquierdo { get; set; }
-        public Nodo Derecho   { get; set; }
+        public Nodo Derecho { get; set; }
 
-        // Un nodo es hoja si no tiene hijos (es un operando/número)
+        // Un nodo hoja no tiene hijos; normalmente representa un operando.
         public bool EsHoja => Izquierdo == null && Derecho == null;
 
-        // Constructor
+        // Un nodo interno es el que tiene al menos un hijo; normalmente representa un operador.
+        public bool EsInterno => !EsHoja;
+
+        //Un nodo puede tener ambos hijos
+        public bool TieneDosHijos => Izquierdo != null && Derecho != null;
         public Nodo(string valor)
         {
-            Valor     = valor;
+            Valor = valor;
             Izquierdo = null;
-            Derecho   = null;
+            Derecho = null;
+        }
+        public Nodo(string valor, Nodo izquierdo, Nodo derecho)
+        {
+            Valor = valor;
+            Izquierdo = izquierdo;
+            Derecho = derecho;
         }
     }
 }

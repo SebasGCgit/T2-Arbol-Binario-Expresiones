@@ -1,200 +1,349 @@
 ================================================================
   SISTEMA DE EXPRESIONES MATEMÁTICAS JERÁRQUICAS
-  Estructura de Datos — SIST1201A — Ciclo IV — 2026-1
+  Estructura de Datos — SIST1201A — 4º Ciclo — 2026-1
   Docente: Dr. Eric Gustavo Coronel Castillo
 ================================================================
-  README — BASE INICIAL DEL PROYECTO
-  Elaborado por: Integrante 1 (Líder e Integrador)
+  README — VERSIÓN FINAL DEL PROYECTO
 ================================================================
 
-AVISO IMPORTANTE
-----------------
-Este repositorio contiene SOLO LA BASE del proyecto.
-No está completo. Cada integrante debe implementar
-la parte que le corresponde según su rol.
+DESCRIPCIÓN DEL PROYECTO
+-------------------------
+Este proyecto implementa un sistema de consola en C# para analizar,
+validar, representar y evaluar expresiones matemáticas mediante un
+Árbol Binario de Expresiones.
 
-El proyecto compila tal como está, pero la mayoría de
-funcionalidades muestran un mensaje de "pendiente"
-hasta que cada integrante implemente sus métodos TODO.
+El sistema permite ingresar expresiones aritméticas en notación infija,
+validarlas sintácticamente, construir su árbol binario, visualizar la
+estructura jerárquica, evaluar el resultado, convertir a notación prefija
+y postfija, mostrar estadísticas del árbol y registrar un historial de
+expresiones ingresadas.
 
+Este proyecto NO utiliza colecciones genéricas de .NET como List<T>,
+Stack<T>, Queue<T>, Dictionary<TKey, TValue> ni LinkedList<T>. Las
+estructuras auxiliares fueron implementadas manualmente mediante nodos
+propios.
+
+REQUISITOS
+-----------
+- Visual Studio 2022
+- C# con .NET 6.0 o superior
+- Sistema operativo Windows recomendado
 
 CÓMO ABRIR EL PROYECTO EN VISUAL STUDIO
 -----------------------------------------
-1. Clona el repositorio desde GitHub:
-      git clone https://github.com/tuusuario/SistemaExpresiones.git
+1. Clonar el repositorio desde GitHub:
 
-2. Abre Visual Studio 2022.
+      git clone https://github.com/SebasGCgit/T2-Arbol-Binario-Expresiones.git
 
-3. En la pantalla de inicio haz clic en:
-      "Abrir un proyecto o solución"
+2. Abrir Visual Studio 2022.
 
-4. Navega hasta la carpeta clonada y selecciona:
+3. Seleccionar:
+
+      Abrir un proyecto o solución
+
+4. Buscar la carpeta del proyecto y abrir:
+
       SistemaExpresiones.csproj
 
-5. Visual Studio cargará todos los archivos automáticamente.
+5. Compilar el proyecto con:
 
+      Ctrl + Shift + B
 
-CÓMO COMPILAR Y EJECUTAR DESDE VISUAL STUDIO
-----------------------------------------------
-  Compilar:   Ctrl + Shift + B
-  Ejecutar:   F5  (con depurador)
-              Ctrl + F5  (sin depurador, recomendado)
+6. Ejecutar el sistema con:
 
-Si ves un error sobre el framework, ve a:
-  SistemaExpresiones.csproj → cambia net8.0 por net6.0
+      Ctrl + F5
 
+Si aparece un error relacionado con el framework, abrir el archivo
+SistemaExpresiones.csproj y verificar que el TargetFramework sea compatible
+con la versión instalada, por ejemplo:
+
+      net6.0
+      net8.0
 
 ESTRUCTURA DEL PROYECTO
 -------------------------
 SistemaExpresiones/
 │
 ├── Entidades/
-│   └── Nodo.cs                ← Integrante 2
+│   └── Nodo.cs
 │
 ├── Estructuras/
-│   ├── ArbolExpresion.cs      ← Integrante 2  (TODO 1 al 9)
-│   └── ListaManual.cs         ← Integrante 2  (ya tiene base)
+│   ├── ArbolExpresion.cs
+│   └── ListaManual.cs
 │
 ├── Logica/
-│   ├── Parser.cs              ← Integrante 3  (TODO A, B, C, D y 1 al 3)
-│   └── ResultadoParseo.cs     ← Integrante 3  (ya está completo)
+│   ├── Parser.cs
+│   └── ResultadoParseo.cs
 │
 ├── Interfaz/
-│   ├── Consola.cs             ← Integrante 4  (TODO 1 al 6)
-│   └── Menu.cs                ← Integrante 4  (TODO en opciones)
+│   ├── Consola.cs
+│   └── Menu.cs
 │
-├── Program.cs                 ← Integrante 1  (no tocar)
-├── SistemaExpresiones.csproj  ← Integrante 1  (no tocar)
-└── README.txt                 ← Integrante 5  (este archivo)
+├── Program.cs
+├── SistemaExpresiones.csproj
+└── README.txt
 
+DESCRIPCIÓN DE CLASES
+----------------------
 
-QUÉ DEBE HACER CADA INTEGRANTE
---------------------------------
+Entidades/Nodo.cs
+Representa un nodo del árbol binario de expresiones. Cada nodo puede
+guardar un número o un operador. Tiene referencia a su hijo izquierdo y
+derecho.
+
+Estructuras/ArbolExpresion.cs
+Implementa las operaciones principales del árbol:
+- Evaluación de la expresión.
+- Recorridos PreOrden, InOrden y PostOrden.
+- Conversión a notación prefija.
+- Conversión a notación postfija.
+- Cálculo de altura.
+- Conteo de nodos.
+- Conteo de operadores y operandos.
+- Conteo por tipo de operador.
+- Obtención de subexpresiones.
+- Visualización indentada del árbol.
+
+Estructuras/ListaManual.cs
+Lista enlazada simple implementada manualmente con nodos propios.
+Se utiliza para guardar recorridos, historial, pasos de evaluación y
+subexpresiones.
+
+Logica/Parser.cs
+Analiza expresiones matemáticas en notación infija. Valida errores de
+sintaxis y construye el árbol binario de expresiones respetando
+precedencia de operadores y paréntesis.
+
+Logica/ResultadoParseo.cs
+Representa el resultado del análisis de una expresión. Indica si el
+parseo fue exitoso, almacena el mensaje correspondiente y devuelve el
+árbol construido si la expresión es válida.
+
+Interfaz/Consola.cs
+Centraliza los métodos de salida por consola, como títulos, mensajes de
+error, mensajes de éxito, separadores, limpieza de pantalla y lectura de
+datos.
+
+Interfaz/Menu.cs
+Controla el menú principal del sistema. Permite al usuario ingresar
+expresiones, visualizar el árbol, evaluar, convertir notaciones, mostrar
+estadísticas, revisar historial y consultar ayuda.
+
+Program.cs
+Punto de entrada del sistema. Crea el menú principal y ejecuta la
+aplicación.
+
+FUNCIONALIDADES IMPLEMENTADAS
+------------------------------
+- Ingreso de expresiones matemáticas.
+- Validación de expresión vacía.
+- Validación de caracteres inválidos.
+- Validación de paréntesis desbalanceados.
+- Validación de operadores seguidos.
+- Validación de expresiones incompletas.
+- Construcción del árbol binario de expresiones.
+- Visualización textual indentada del árbol.
+- Evaluación de expresiones.
+- Evaluación paso a paso.
+- Conversión de infija a prefija mediante recorrido PreOrden.
+- Conversión de infija a postfija mediante recorrido PostOrden.
+- Cálculo de altura del árbol.
+- Conteo total de nodos.
+- Conteo de operadores.
+- Conteo de operandos.
+- Conteo por tipo de operador.
+- Identificación de subexpresiones.
+- Historial de expresiones ingresadas.
+- Ayuda integrada de sintaxis válida.
+
+OPERADORES SOPORTADOS
+----------------------
++   Suma
+-   Resta
+*   Multiplicación
+/   División
+^   Potencia
+
+REGLAS DE SINTAXIS
+-------------------
+- Se permiten números enteros y decimales.
+- Se permiten espacios entre números y operadores.
+- Se pueden usar paréntesis para agrupar operaciones.
+- No se permiten operadores inválidos como %, $, @.
+- No se permiten dos operadores seguidos.
+- No se permite terminar la expresión con un operador.
+- No se permite dejar paréntesis abiertos o cerrarlos incorrectamente.
+
+EJEMPLOS VÁLIDOS
+-----------------
+5 + 3
+10 - 4
+3 * 4
+15 / 3
+(5 + 3) * 2
+10 / (2 + 3)
+2 ^ 3 + 4
+((8 - 2) * 3) + 5
+((5 + 3) * 2) - (8 / (4 - 2))
+
+EJEMPLOS INVÁLIDOS
+-------------------
+5 + * 3
+(5 + 3
+5 +
+5 % 3
+()
+5(3 + 2)
+
+EJEMPLO DE FUNCIONAMIENTO
+--------------------------
+Expresión ingresada:
+
+      (5 + 3) * 2
+
+Árbol generado:
+
+      └── *
+          ├── +
+          │   ├── 5
+          │   └── 3
+          └── 2
+
+Notación prefija:
+
+      * + 5 3 2
+
+Notación postfija:
+
+      5 3 + 2 *
+
+Resultado:
+
+      16
+
+RESTRICCIONES DEL PROYECTO
+---------------------------
+No se utilizaron como estructura principal ni auxiliar:
+
+- List<T>
+- Stack<T>
+- Queue<T>
+- Dictionary<TKey, TValue>
+- LinkedList<T>
+- ArrayList
+- Colecciones de System.Collections
+
+Las estructuras necesarias se trabajaron con clases propias, nodos y
+referencias manuales.
+
+DISTRIBUCIÓN DE ROLES
+----------------------
 
 Integrante 1 — Líder e Integrador
-  - Organiza GitHub (ramas, pull requests, revisiones).
-  - Verifica que el proyecto compile al unir los cambios.
-  - Coordina que nadie toque archivos de otro integrante.
-  - Sube la versión final integrada.
-  - Archivos: Program.cs, SistemaExpresiones.csproj, README.txt
+- Organización del repositorio en GitHub.
+- Integración de ramas.
+- Revisión de compilación.
+- Coordinación general del proyecto.
 
 Integrante 2 — Árbol Binario
-  - Implementa los TODO en ArbolExpresion.cs (TODO 1 al 9):
-      TODO 1: ObtenerAltura()
-      TODO 2: ContarNodosTotales()
-      TODO 3: ContarOperadores()
-      TODO 4: ContarOperandos()
-      TODO 5: RecorridoPreOrden()
-      TODO 6: RecorridoInOrden()
-      TODO 7: RecorridoPostOrden()
-      TODO 8: Evaluar()
-      TODO 9: ObtenerSubexpresiones() (opcional/extra)
-  - Puede mejorar ListaManual.cs si lo necesita.
-  - Archivos: Entidades/Nodo.cs, Estructuras/ArbolExpresion.cs,
-              Estructuras/ListaManual.cs
+- Implementación de Nodo.cs.
+- Implementación de ArbolExpresion.cs.
+- Implementación de ListaManual.cs.
+- Recorridos, evaluación, altura, conteos y visualización.
 
 Integrante 3 — Parser y Validaciones
-  - Implementa los TODO en Parser.cs:
-      TODO A: Conectar validaciones con el método Parsear()
-      TODO B: Validar paréntesis balanceados
-      TODO C: Validar caracteres inválidos
-      TODO D: Algoritmo principal de parseo (árbol desde infija)
-      TODO 1: ValidarParentesis()
-      TODO 2: EsOperador()
-      TODO 3: ObtenerPrecedencia()
-  - Archivos: Logica/Parser.cs, Logica/ResultadoParseo.cs
+- Implementación del Parser.cs.
+- Validación de sintaxis.
+- Construcción del árbol desde expresión infija.
+- Manejo de errores de entrada.
 
-Integrante 4 — Consola y Funcionalidades
-  - Implementa los TODO en Consola.cs:
-      TODO 1: EscribirTitulo() con diseño visual
-      TODO 2: EscribirError() con color o símbolo
-      TODO 3: EscribirExito() con color o símbolo
-      TODO 4: EscribirSeparador() decorativo
-      TODO 5: LimpiarPantalla()
-      TODO 6: Pausa()
-  - Completa el menú en Menu.cs:
-      - Agrega opciones extra (prefija, postfija, estadísticas)
-      - Implementa el historial de expresiones (sin List<T>)
-      - Implementa la visualización del árbol
-      - Implementa la sección de Ayuda
-  - Archivos: Interfaz/Consola.cs, Interfaz/Menu.cs
+Integrante 4 — Consola e Interfaz
+- Implementación de Consola.cs.
+- Implementación de Menu.cs.
+- Diseño del menú interactivo.
+- Conexión de funcionalidades con el usuario.
 
 Integrante 5 — Informe, Pruebas y Exposición
-  - Redacta el informe académico en PDF.
-  - Realiza pruebas con expresiones válidas e inválidas.
-  - Toma capturas de pantalla del sistema funcionando.
-  - Graba el video de demostración.
-  - Actualiza este README con la información final del grupo.
-  - Prepara el guion de exposición.
-  - Archivos: README.txt (y documentos externos al proyecto)
-
-
-REGLA FUNDAMENTAL — SIN COLECCIONES DE .NET
----------------------------------------------
-NO está permitido usar:
-  List<T>
-  Stack<T>
-  Queue<T>
-  Dictionary<TKey, TValue>
-  LinkedList<T>
-  ArrayList
-  ni ninguna otra colección de System.Collections
-
-Las estructuras auxiliares deben hacerse con NODOS PROPIOS
-y punteros Siguiente, igual que en el Examen T1.
-NO uses arreglos (arrays) como sustituto de las colecciones.
-
-Ejemplo correcto (como ListaVideojuegos del T1):
-  class NodoCadena {
-      public string Valor;
-      public NodoCadena Siguiente;
-  }
-  class ListaManual {
-      private NodoCadena cabeza;
-      // métodos: Agregar, Obtener, Limpiar...
-  }
-
-La clase ListaManual.cs ya sigue este patrón exacto.
-Si necesitas una Pila o Cola, créala igual: con nodos propios
-y un puntero cima/frente. Puedes agregarlas en Estructuras/
-(por ejemplo: PilaManual.cs, ColaManual.cs).
-
+- Elaboración del informe académico.
+- Capturas de pantalla.
+- Pruebas válidas e inválidas.
+- README.
+- Guion de exposición y apoyo para video.
 
 FLUJO DE TRABAJO EN GITHUB
 ----------------------------
-1. El líder (Integrante 1) crea el repositorio y sube esta base.
-2. Cada integrante crea su propia rama:
-     git checkout -b rama-integrante2
-     git checkout -b rama-integrante3
-     git checkout -b rama-integrante4
-3. Cada uno trabaja solo en sus archivos.
-4. Cuando terminan, hacen Pull Request a la rama principal.
-5. El líder revisa, resuelve conflictos y aprueba el merge.
-6. La rama main siempre debe compilar correctamente.
+El equipo trabajó con ramas para organizar el desarrollo:
 
+- main: versión final estable.
+- develop: versión integrada para pruebas.
+- ramas por funcionalidad o integrante: desarrollo individual.
 
-EXPRESIONES DE EJEMPLO PARA PROBAR
-------------------------------------
-Simples:
-  5 + 3
-  10 - 4
-  3 * 4
-  15 / 3
+Flujo recomendado:
 
-Intermedias:
-  (5 + 3) * 2
-  10 / (2 + 3)
-  2 ^ 8
+1. Crear rama desde develop.
+2. Implementar cambios.
+3. Hacer commit con mensaje claro.
+4. Hacer push a GitHub.
+5. Crear Pull Request hacia develop.
+6. Revisar que compile.
+7. Integrar a develop.
+8. Cuando todo esté estable, integrar develop hacia main.
 
-Complejas:
-  ((8 - 2) * 3) + 5
-  ((5 + 3) * 2) - (8 / (4 - 2))
+COMANDOS ÚTILES
+----------------
 
-Inválidas (para probar manejo de errores):
-  (vacío)
-  5 + * 3
-  (5 + 3
-  5 % 3
+Ver rama actual:
+
+      git branch
+
+Ver archivos modificados:
+
+      git status
+
+Agregar cambios:
+
+      git add .
+
+Crear commit:
+
+      git commit -m "Mensaje claro del cambio"
+
+Subir cambios:
+
+      git push origin nombre-rama
+
+Actualizar rama local:
+
+      git pull origin nombre-rama
+
+PRUEBAS RECOMENDADAS
+----------------------
+
+Pruebas válidas:
+- 5 + 3
+- (5 + 3) * 2
+- 5 + 3 * 2
+- 10 / (2 + 3)
+- ((5 + 3) * 2) - (8 / (4 - 2))
+- 2 ^ 3 + 4
+
+Pruebas inválidas:
+- 5 + * 3
+- 5 + - * 3
+- (5 + 3
+- 5 %
+- 5 +
+- 5 % 2
+- ()
+
+OBSERVACIONES
+--------------
+El sistema implementa un árbol binario de expresiones, no un árbol binario
+de búsqueda. Por ello, el árbol no se construye comparando si un valor es
+menor o mayor, sino respetando la jerarquía de la expresión matemática.
+
+La raíz del árbol representa la operación principal de la expresión. Los
+nodos internos representan operadores y las hojas representan operandos.
 
 ================================================================
   Universidad Privada del Norte — Ingeniería de Sistemas

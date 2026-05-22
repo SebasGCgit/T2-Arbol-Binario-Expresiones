@@ -1,33 +1,16 @@
-// ============================================================
-// INTEGRANTE 4 — Encargado de Consola y Funcionalidades
-// CARPETA: Interfaz/
-// ARCHIVO: Consola.cs
-//
-// TU TAREA: Implementar los métodos marcados con TODO
-// y agregar los que necesites para mejorar la interfaz.
-//
-// Este archivo centraliza todo lo que se imprime en pantalla.
-// El menú y el resto del sistema usan estos métodos para
-// mostrar información al usuario.
-// ============================================================
-
 using System;
 
 namespace SistemaExpresiones.Interfaz
 {
     public class Consola
     {
-        // ==========================================================
-        // Mensaje normal
-        // ==========================================================
+        // Escribe un mensaje normal.
         public static void Escribir(string mensaje)
         {
             Console.WriteLine(mensaje);
         }
 
-        // ==========================================================
-        // TÍTULO
-        // ==========================================================
+        // Escribe un título destacado.
         public static void EscribirTitulo(string titulo)
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
@@ -39,33 +22,27 @@ namespace SistemaExpresiones.Interfaz
             Console.ResetColor();
         }
 
-        // ==========================================================
-        // ERROR
-        // ==========================================================
+        // Escribe un mensaje de error.
         public static void EscribirError(string mensaje)
         {
             Console.ForegroundColor = ConsoleColor.Red;
 
-            Console.WriteLine("ERROR: " + mensaje);
+            Console.WriteLine("✘ ERROR: " + mensaje);
 
             Console.ResetColor();
         }
 
-        // ==========================================================
-        // ÉXITO
-        // ==========================================================
+        // Escribe un mensaje de éxito.
         public static void EscribirExito(string mensaje)
         {
             Console.ForegroundColor = ConsoleColor.Green;
 
-            Console.WriteLine(mensaje);
+            Console.WriteLine("✔ " + mensaje);
 
             Console.ResetColor();
         }
 
-        // ==========================================================
-        // SEPARADOR
-        // ==========================================================
+        // Escribe una línea separadora.
         public static void EscribirSeparador()
         {
             Console.ForegroundColor = ConsoleColor.DarkGray;
@@ -75,17 +52,13 @@ namespace SistemaExpresiones.Interfaz
             Console.ResetColor();
         }
 
-        // ==========================================================
-        // LIMPIAR PANTALLA
-        // ==========================================================
+        // Limpia la pantalla de la consola.
         public static void LimpiarPantalla()
         {
             Console.Clear();
         }
 
-        // ==========================================================
-        // PAUSA
-        // ==========================================================
+        // Detiene la consola hasta que el usuario presione una tecla.
         public static void Pausa()
         {
             Console.ForegroundColor = ConsoleColor.Yellow;
@@ -97,9 +70,7 @@ namespace SistemaExpresiones.Interfaz
             Console.ReadKey(true);
         }
 
-        // ==========================================================
-        // INFORMACIÓN
-        // ==========================================================
+        // Escribe un mensaje informativo.
         public static void EscribirInfo(string mensaje)
         {
             Console.ForegroundColor = ConsoleColor.Blue;
@@ -109,12 +80,10 @@ namespace SistemaExpresiones.Interfaz
             Console.ResetColor();
         }
 
-        // ==========================================================
-        // MENÚ
-        // ==========================================================
+        // Escribe las opciones principales del menú.
         public static void EscribirMenu()
         {
-            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.ForegroundColor = ConsoleColor.White;
 
             Console.WriteLine("[1] Ingresar nueva expresión");
             Console.WriteLine("[2] Visualizar árbol de expresión actual");
@@ -130,9 +99,7 @@ namespace SistemaExpresiones.Interfaz
             Console.ResetColor();
         }
 
-        // ==========================================================
-        // PEDIR DATO
-        // ==========================================================
+        // Lee un texto ingresado por el usuario.
         public static string LeerTexto(string mensaje)
         {
             Console.ForegroundColor = ConsoleColor.White;
@@ -144,9 +111,7 @@ namespace SistemaExpresiones.Interfaz
             return Console.ReadLine();
         }
 
-        // ==========================================================
-        // PEDIR ENTERO VALIDADO
-        // ==========================================================
+        // Lee un número entero válido.
         public static int LeerEntero(string mensaje)
         {
             int numero;

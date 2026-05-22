@@ -1,13 +1,3 @@
-// ============================================================
-// INTEGRANTE 2 — Encargado del Árbol Binario
-// CARPETA: Estructuras/
-// ARCHIVO: ArbolExpresion.cs
-//
-// Implementa las operaciones propias del árbol binario de
-// expresiones: creación de raíz, recorridos, altura, conteo de
-// nodos, conteo de operadores, evaluación y visualización textual.
-// ============================================================
-
 using System;
 using System.Globalization;
 using System.Text;
@@ -17,35 +7,33 @@ namespace SistemaExpresiones.Estructuras
 {
     public class ArbolExpresion
     {
-        // Raíz del árbol. El Parser la asigna cuando construye el árbol.
         public Nodo Raiz { get; set; }
 
+        // Inicializa un árbol vacío.
         public ArbolExpresion()
         {
             Raiz = null;
         }
 
+        // Inicializa el árbol con una raíz.
         public ArbolExpresion(Nodo raiz)
         {
             Raiz = raiz;
         }
 
-        // Permite asignar o reemplazar la raíz desde el parser.
+        // Asigna o reemplaza la raíz del árbol.
         public void AsignarRaiz(Nodo raiz)
         {
             Raiz = raiz;
         }
 
-        // Indica si el árbol está vacío.
+        // Verifica si el árbol está vacío.
         public bool EstaVacio()
         {
             return Raiz == null;
         }
 
-        // -------------------------
-        // ALTURA DEL ÁRBOL
-        // -------------------------
-        // Cuenta niveles. Un árbol vacío tiene altura 0 y una hoja tiene altura 1.
+        // Calcula la altura del árbol.
         public int ObtenerAltura()
         {
             return ObtenerAlturaRecursivo(Raiz);
@@ -54,7 +42,9 @@ namespace SistemaExpresiones.Estructuras
         private int ObtenerAlturaRecursivo(Nodo nodo)
         {
             if (nodo == null)
+            {
                 return 0;
+            }
 
             int izquierda = ObtenerAlturaRecursivo(nodo.Izquierdo);
             int derecha = ObtenerAlturaRecursivo(nodo.Derecho);
@@ -62,9 +52,7 @@ namespace SistemaExpresiones.Estructuras
             return 1 + Math.Max(izquierda, derecha);
         }
 
-        // -------------------------
-        // CONTEO DE NODOS
-        // -------------------------
+        // Cuenta todos los nodos del árbol.
         public int ContarNodosTotales()
         {
             return ContarNodosTotalesRecursivo(Raiz);
@@ -73,12 +61,15 @@ namespace SistemaExpresiones.Estructuras
         private int ContarNodosTotalesRecursivo(Nodo nodo)
         {
             if (nodo == null)
+            {
                 return 0;
+            }
 
             return 1 + ContarNodosTotalesRecursivo(nodo.Izquierdo)
                      + ContarNodosTotalesRecursivo(nodo.Derecho);
         }
 
+        // Cuenta todos los operadores del árbol.
         public int ContarOperadores()
         {
             return ContarOperadoresRecursivo(Raiz);
@@ -87,7 +78,9 @@ namespace SistemaExpresiones.Estructuras
         private int ContarOperadoresRecursivo(Nodo nodo)
         {
             if (nodo == null)
+            {
                 return 0;
+            }
 
             int actual = EsOperador(nodo.Valor) ? 1 : 0;
 
@@ -95,6 +88,7 @@ namespace SistemaExpresiones.Estructuras
                           + ContarOperadoresRecursivo(nodo.Derecho);
         }
 
+        // Cuenta todos los operandos del árbol.
         public int ContarOperandos()
         {
             return ContarOperandosRecursivo(Raiz);
@@ -103,16 +97,20 @@ namespace SistemaExpresiones.Estructuras
         private int ContarOperandosRecursivo(Nodo nodo)
         {
             if (nodo == null)
+            {
                 return 0;
+            }
 
             if (nodo.EsHoja && !EsOperador(nodo.Valor))
+            {
                 return 1;
+            }
 
             return ContarOperandosRecursivo(nodo.Izquierdo)
                  + ContarOperandosRecursivo(nodo.Derecho);
         }
 
-        // Cuenta un operador específico: +, -, *, / o ^.
+        // Cuenta cuántas veces aparece un operador específico.
         public int ContarOperador(string operador)
         {
             return ContarOperadorRecursivo(Raiz, operador);
@@ -121,7 +119,9 @@ namespace SistemaExpresiones.Estructuras
         private int ContarOperadorRecursivo(Nodo nodo, string operador)
         {
             if (nodo == null)
+            {
                 return 0;
+            }
 
             int actual = nodo.Valor == operador ? 1 : 0;
 
@@ -129,10 +129,7 @@ namespace SistemaExpresiones.Estructuras
                           + ContarOperadorRecursivo(nodo.Derecho, operador);
         }
 
-        // -------------------------
-        // RECORRIDOS DEL ÁRBOL
-        // -------------------------
-        // PreOrden: raíz → izquierdo → derecho. Sirve para notación prefija.
+        // Realiza el recorrido PreOrden del árbol.
         public ListaManual RecorridoPreOrden()
         {
             ListaManual resultado = new ListaManual();
@@ -143,14 +140,16 @@ namespace SistemaExpresiones.Estructuras
         private void RecorridoPreOrdenRecursivo(Nodo nodo, ListaManual resultado)
         {
             if (nodo == null)
+            {
                 return;
+            }
 
             resultado.Agregar(nodo.Valor);
             RecorridoPreOrdenRecursivo(nodo.Izquierdo, resultado);
             RecorridoPreOrdenRecursivo(nodo.Derecho, resultado);
         }
 
-        // InOrden: izquierdo → raíz → derecho. Sirve para reconstruir la infija.
+        // Realiza el recorrido InOrden del árbol.
         public ListaManual RecorridoInOrden()
         {
             ListaManual resultado = new ListaManual();
@@ -161,14 +160,16 @@ namespace SistemaExpresiones.Estructuras
         private void RecorridoInOrdenRecursivo(Nodo nodo, ListaManual resultado)
         {
             if (nodo == null)
+            {
                 return;
+            }
 
             RecorridoInOrdenRecursivo(nodo.Izquierdo, resultado);
             resultado.Agregar(nodo.Valor);
             RecorridoInOrdenRecursivo(nodo.Derecho, resultado);
         }
 
-        // PostOrden: izquierdo → derecho → raíz. Sirve para notación postfija.
+        // Realiza el recorrido PostOrden del árbol.
         public ListaManual RecorridoPostOrden()
         {
             ListaManual resultado = new ListaManual();
@@ -179,27 +180,34 @@ namespace SistemaExpresiones.Estructuras
         private void RecorridoPostOrdenRecursivo(Nodo nodo, ListaManual resultado)
         {
             if (nodo == null)
+            {
                 return;
+            }
 
             RecorridoPostOrdenRecursivo(nodo.Izquierdo, resultado);
             RecorridoPostOrdenRecursivo(nodo.Derecho, resultado);
             resultado.Agregar(nodo.Valor);
         }
 
+        // Devuelve la expresión en notación prefija.
         public string ObtenerPrefija()
         {
             return RecorridoPreOrden().ATexto(" ");
         }
 
+        // Devuelve la expresión en notación postfija.
         public string ObtenerPostfija()
         {
             return RecorridoPostOrden().ATexto(" ");
         }
 
+        // Devuelve la expresión infija con paréntesis.
         public string ObtenerInfijaConParentesis()
         {
             if (Raiz == null)
+            {
                 return "(árbol vacío)";
+            }
 
             return ObtenerInfijaConParentesisRecursivo(Raiz);
         }
@@ -207,10 +215,14 @@ namespace SistemaExpresiones.Estructuras
         private string ObtenerInfijaConParentesisRecursivo(Nodo nodo)
         {
             if (nodo == null)
+            {
                 return "";
+            }
 
             if (nodo.EsHoja)
+            {
                 return nodo.Valor;
+            }
 
             string izquierda = ObtenerInfijaConParentesisRecursivo(nodo.Izquierdo);
             string derecha = ObtenerInfijaConParentesisRecursivo(nodo.Derecho);
@@ -218,13 +230,13 @@ namespace SistemaExpresiones.Estructuras
             return "(" + izquierda + " " + nodo.Valor + " " + derecha + ")";
         }
 
-        // -------------------------
-        // EVALUACIÓN
-        // -------------------------
+        // Evalúa la expresión representada por el árbol.
         public double Evaluar()
         {
             if (Raiz == null)
+            {
                 throw new InvalidOperationException("No hay árbol cargado para evaluar.");
+            }
 
             return EvaluarRecursivo(Raiz);
         }
@@ -232,10 +244,14 @@ namespace SistemaExpresiones.Estructuras
         private double EvaluarRecursivo(Nodo nodo)
         {
             if (nodo == null)
+            {
                 throw new InvalidOperationException("Nodo inválido dentro del árbol.");
+            }
 
             if (nodo.EsHoja)
+            {
                 return double.Parse(nodo.Valor, CultureInfo.InvariantCulture);
+            }
 
             double izquierdo = EvaluarRecursivo(nodo.Izquierdo);
             double derecho = EvaluarRecursivo(nodo.Derecho);
@@ -244,37 +260,51 @@ namespace SistemaExpresiones.Estructuras
             {
                 case "+":
                     return izquierdo + derecho;
+
                 case "-":
                     return izquierdo - derecho;
+
                 case "*":
                     return izquierdo * derecho;
+
                 case "/":
                     if (Math.Abs(derecho) < 0.0000001)
+                    {
                         throw new DivideByZeroException("No se puede dividir entre cero.");
+                    }
+
                     return izquierdo / derecho;
+
                 case "^":
                     return Math.Pow(izquierdo, derecho);
+
                 default:
                     throw new InvalidOperationException("Operador no reconocido: " + nodo.Valor);
             }
         }
 
-        // Devuelve los pasos de evaluación en una lista manual.
+        // Devuelve los pasos de evaluación de la expresión.
         public ListaManual ObtenerPasosEvaluacion()
         {
             ListaManual pasos = new ListaManual();
             int numeroPaso = 1;
+
             ObtenerPasosEvaluacionRecursivo(Raiz, pasos, ref numeroPaso);
+
             return pasos;
         }
 
         private double ObtenerPasosEvaluacionRecursivo(Nodo nodo, ListaManual pasos, ref int numeroPaso)
         {
             if (nodo == null)
+            {
                 throw new InvalidOperationException("Nodo inválido dentro del árbol.");
+            }
 
             if (nodo.EsHoja)
+            {
                 return double.Parse(nodo.Valor, CultureInfo.InvariantCulture);
+            }
 
             double izquierdo = ObtenerPasosEvaluacionRecursivo(nodo.Izquierdo, pasos, ref numeroPaso);
             double derecho = ObtenerPasosEvaluacionRecursivo(nodo.Derecho, pasos, ref numeroPaso);
@@ -285,20 +315,28 @@ namespace SistemaExpresiones.Estructuras
                 case "+":
                     resultado = izquierdo + derecho;
                     break;
+
                 case "-":
                     resultado = izquierdo - derecho;
                     break;
+
                 case "*":
                     resultado = izquierdo * derecho;
                     break;
+
                 case "/":
                     if (Math.Abs(derecho) < 0.0000001)
+                    {
                         throw new DivideByZeroException("No se puede dividir entre cero.");
+                    }
+
                     resultado = izquierdo / derecho;
                     break;
+
                 case "^":
                     resultado = Math.Pow(izquierdo, derecho);
                     break;
+
                 default:
                     throw new InvalidOperationException("Operador no reconocido: " + nodo.Valor);
             }
@@ -306,14 +344,13 @@ namespace SistemaExpresiones.Estructuras
             pasos.Agregar("Paso " + numeroPaso + ": " + izquierdo.ToString(CultureInfo.InvariantCulture)
                 + " " + nodo.Valor + " " + derecho.ToString(CultureInfo.InvariantCulture)
                 + " = " + resultado.ToString(CultureInfo.InvariantCulture));
+
             numeroPaso++;
 
             return resultado;
         }
 
-        // -------------------------
-        // SUBEXPRESIONES
-        // -------------------------
+        // Devuelve las subexpresiones del árbol.
         public ListaManual ObtenerSubexpresiones()
         {
             ListaManual resultado = new ListaManual();
@@ -324,37 +361,44 @@ namespace SistemaExpresiones.Estructuras
         private string ObtenerSubexpresionesRecursivo(Nodo nodo, ListaManual resultado)
         {
             if (nodo == null)
+            {
                 return "";
+            }
 
             if (nodo.EsHoja)
+            {
                 return nodo.Valor;
+            }
 
             string izquierda = ObtenerSubexpresionesRecursivo(nodo.Izquierdo, resultado);
             string derecha = ObtenerSubexpresionesRecursivo(nodo.Derecho, resultado);
             string subexpresion = "(" + izquierda + " " + nodo.Valor + " " + derecha + ")";
 
             resultado.Agregar(subexpresion);
+
             return subexpresion;
         }
 
-        // -------------------------
-        // VISUALIZACIÓN TEXTUAL
-        // -------------------------
-        // Representación jerárquica simple, útil para la opción “Mostrar árbol”.
+        // Devuelve el árbol en formato indentado.
         public string ObtenerVisualizacionIndentada()
         {
             if (Raiz == null)
+            {
                 return "(árbol vacío)";
+            }
 
             StringBuilder sb = new StringBuilder();
             ConstruirVisualizacionIndentada(Raiz, "", true, sb);
+
             return sb.ToString();
         }
 
         private void ConstruirVisualizacionIndentada(Nodo nodo, string prefijo, bool esUltimo, StringBuilder sb)
         {
             if (nodo == null)
+            {
                 return;
+            }
 
             sb.Append(prefijo);
             sb.Append(esUltimo ? "└── " : "├── ");
@@ -369,6 +413,7 @@ namespace SistemaExpresiones.Estructuras
             }
         }
 
+        // Devuelve las estadísticas principales del árbol.
         public string ObtenerEstadisticasTexto()
         {
             StringBuilder sb = new StringBuilder();

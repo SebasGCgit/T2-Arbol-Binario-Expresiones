@@ -1,32 +1,15 @@
-// ============================================================
-// INTEGRANTE 3 — Encargado del Parser y Validaciones
-// CARPETA: Logica/
-// ARCHIVO: Parser.cs
-//
-// TU TAREA: Implementar los métodos marcados con TODO.
-//
-// El parser toma una expresión en notación INFIJA como texto
-// (ejemplo: "(5 + 3) * 2") y construye un ArbolExpresion.
-//
-// REGLA IMPORTANTE:
-// No uses Stack<T>, List<T> ni colecciones de .NET.
-// Si necesitas una pila para el algoritmo, impleméntala
-// manualmente con un arreglo o con nodos propios.
-// ============================================================
-
-
 using System;
 using SistemaExpresiones.Entidades;
 using SistemaExpresiones.Estructuras;
 
 namespace SistemaExpresiones.Logica
 {
-
     public class Parser
     {
         private string expresionActual;
         private int posicionActual;
 
+        // Valida una expresión infija y construye el árbol de expresión.
         public ResultadoParseo Parsear(string expresion)
         {
             if (string.IsNullOrWhiteSpace(expresion))
@@ -69,9 +52,7 @@ namespace SistemaExpresiones.Logica
                     );
                 }
 
-                ArbolExpresion arbol = new ArbolExpresion();
-                arbol.Raiz = raiz;
-
+                ArbolExpresion arbol = new ArbolExpresion(raiz);
                 return ResultadoParseo.Exito(arbol);
             }
             catch (Exception ex)
@@ -80,8 +61,6 @@ namespace SistemaExpresiones.Logica
             }
         }
 
-        // Nivel 1: suma y resta
-        // Ejemplo: 5 + 3 - 2
         private Nodo ParsearExpresion()
         {
             Nodo izquierdo = ParsearTermino();
@@ -93,14 +72,9 @@ namespace SistemaExpresiones.Logica
                 if (Coincidir('+') || Coincidir('-'))
                 {
                     char operador = expresionActual[posicionActual - 1];
-
                     Nodo derecho = ParsearTermino();
 
-                    Nodo nuevo = new Nodo(operador.ToString());
-                    nuevo.Izquierdo = izquierdo;
-                    nuevo.Derecho = derecho;
-
-                    izquierdo = nuevo;
+                    izquierdo = new Nodo(operador.ToString(), izquierdo, derecho);
                 }
                 else
                 {
@@ -111,8 +85,6 @@ namespace SistemaExpresiones.Logica
             return izquierdo;
         }
 
-        // Nivel 2: multiplicación y división
-        // Ejemplo: 5 * 3 / 2
         private Nodo ParsearTermino()
         {
             Nodo izquierdo = ParsearPotencia();
@@ -124,14 +96,9 @@ namespace SistemaExpresiones.Logica
                 if (Coincidir('*') || Coincidir('/'))
                 {
                     char operador = expresionActual[posicionActual - 1];
-
                     Nodo derecho = ParsearPotencia();
 
-                    Nodo nuevo = new Nodo(operador.ToString());
-                    nuevo.Izquierdo = izquierdo;
-                    nuevo.Derecho = derecho;
-
-                    izquierdo = nuevo;
+                    izquierdo = new Nodo(operador.ToString(), izquierdo, derecho);
                 }
                 else
                 {
@@ -142,8 +109,6 @@ namespace SistemaExpresiones.Logica
             return izquierdo;
         }
 
-        // Nivel 3: potencia
-        // Ejemplo: 2 ^ 3
         private Nodo ParsearPotencia()
         {
             Nodo izquierdo = ParsearFactor();
@@ -153,18 +118,12 @@ namespace SistemaExpresiones.Logica
             if (Coincidir('^'))
             {
                 Nodo derecho = ParsearPotencia();
-
-                Nodo nuevo = new Nodo("^");
-                nuevo.Izquierdo = izquierdo;
-                nuevo.Derecho = derecho;
-
-                return nuevo;
+                return new Nodo("^", izquierdo, derecho);
             }
 
             return izquierdo;
         }
 
-        // Nivel 4: números y paréntesis
         private Nodo ParsearFactor()
         {
             SaltarEspacios();
@@ -251,7 +210,6 @@ namespace SistemaExpresiones.Logica
             }
         }
 
-        // Validaciones generales
         private string ValidarCaracteres(string expresion)
         {
             for (int i = 0; i < expresion.Length; i++)
@@ -335,7 +293,7 @@ namespace SistemaExpresiones.Logica
                     if (EsOperador(anterior))
                     {
                         return "Hay dos operadores seguidos: '" + anterior + "' en la posición " +
-                                posicionAnterior + " y '" + actual + "' en la posición " + i + ".";
+                               posicionAnterior + " y '" + actual + "' en la posición " + i + ".";
                     }
 
                     if (anterior == '(')

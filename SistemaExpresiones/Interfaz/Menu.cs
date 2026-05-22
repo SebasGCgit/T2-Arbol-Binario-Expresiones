@@ -1,21 +1,3 @@
-// ============================================================
-// INTEGRANTE 4 — Encargado de Consola y Funcionalidades
-// CARPETA: Interfaz/
-// ARCHIVO: Menu.cs
-//
-// TU TAREA: Completar e implementar el menú del sistema.
-//
-// Aquí está la estructura base del menú. Debes:
-//   - Diseñar cómo se muestra cada opción
-//   - Conectar cada opción con el árbol y el parser
-//   - Agregar el historial de expresiones
-//   - Agregar la sección de ayuda
-//   - Implementar la visualización del árbol
-//
-// El menú ya tiene las opciones básicas definidas.
-// Tú decides el diseño visual y las funcionalidades extra.
-// ============================================================
-
 using System;
 using SistemaExpresiones.Estructuras;
 using SistemaExpresiones.Logica;
@@ -29,6 +11,7 @@ namespace SistemaExpresiones.Interfaz
         private Parser parser;
         private ListaManual historial;
 
+        // Inicializa el menú principal.
         public Menu()
         {
             arbol = new ArbolExpresion();
@@ -37,7 +20,7 @@ namespace SistemaExpresiones.Interfaz
             historial = new ListaManual();
         }
 
-        // Método principal del menú. Mantiene el sistema activo hasta que el usuario elija salir.
+        // Ejecuta el menú principal del sistema.
         public void Ejecutar()
         {
             bool continuar = true;
@@ -99,7 +82,6 @@ namespace SistemaExpresiones.Interfaz
             }
         }
 
-        // Muestra las opciones principales del sistema.
         private void MostrarOpciones()
         {
             Consola.LimpiarPantalla();
@@ -111,22 +93,12 @@ namespace SistemaExpresiones.Interfaz
                 Consola.EscribirSeparador();
             }
 
-            Consola.Escribir("[1] Ingresar nueva expresión");
-            Consola.Escribir("[2] Visualizar árbol de expresión actual");
-            Consola.Escribir("[3] Evaluar expresión");
-            Consola.Escribir("[4] Convertir a notación Prefija");
-            Consola.Escribir("[5] Convertir a notación Postfija");
-            Consola.Escribir("[6] Mostrar altura del árbol");
-            Consola.Escribir("[7] Mostrar estadísticas del árbol");
-            Consola.Escribir("[8] Ver historial de expresiones");
-            Consola.Escribir("[9] Ayuda - Operadores y sintaxis válida");
-            Consola.Escribir("[0] Salir");
-
+            Consola.EscribirMenu();
             Consola.EscribirSeparador();
+
             Console.Write("Seleccione una opción: ");
         }
 
-        // Permite ingresar una expresión, validarla con el parser y construir el árbol.
         private void IngresarExpresion()
         {
             Consola.LimpiarPantalla();
@@ -152,7 +124,6 @@ namespace SistemaExpresiones.Interfaz
             Consola.Pausa();
         }
 
-        // Muestra el árbol de expresión actual en formato textual indentado.
         private void MostrarArbol()
         {
             Consola.LimpiarPantalla();
@@ -166,13 +137,11 @@ namespace SistemaExpresiones.Interfaz
 
             Consola.Escribir("Expresión: " + expresionActual);
             Consola.EscribirSeparador();
-
             Consola.Escribir(arbol.ObtenerVisualizacionIndentada());
 
             Consola.Pausa();
         }
 
-        // Evalúa la expresión actual usando el recorrido recursivo del árbol.
         private void EvaluarExpresion()
         {
             Consola.LimpiarPantalla();
@@ -211,7 +180,6 @@ namespace SistemaExpresiones.Interfaz
             Consola.Pausa();
         }
 
-        // Muestra la notación prefija de la expresión actual.
         private void MostrarPrefija()
         {
             Consola.LimpiarPantalla();
@@ -229,7 +197,6 @@ namespace SistemaExpresiones.Interfaz
             Consola.Pausa();
         }
 
-        // Muestra la notación postfija de la expresión actual.
         private void MostrarPostfija()
         {
             Consola.LimpiarPantalla();
@@ -247,7 +214,6 @@ namespace SistemaExpresiones.Interfaz
             Consola.Pausa();
         }
 
-        // Muestra la altura del árbol actual.
         private void MostrarAltura()
         {
             Consola.LimpiarPantalla();
@@ -265,7 +231,6 @@ namespace SistemaExpresiones.Interfaz
             Consola.Pausa();
         }
 
-        // Muestra las estadísticas principales del árbol.
         private void MostrarEstadisticas()
         {
             Consola.LimpiarPantalla();
@@ -279,7 +244,6 @@ namespace SistemaExpresiones.Interfaz
 
             Consola.Escribir("Expresión: " + expresionActual);
             Consola.EscribirSeparador();
-
             Consola.Escribir(arbol.ObtenerEstadisticasTexto());
 
             Consola.EscribirSeparador();
@@ -289,7 +253,6 @@ namespace SistemaExpresiones.Interfaz
             Consola.Pausa();
         }
 
-        // Muestra el historial de expresiones ingresadas correctamente.
         private void MostrarHistorial()
         {
             Consola.LimpiarPantalla();
@@ -301,16 +264,12 @@ namespace SistemaExpresiones.Interfaz
             }
             else
             {
-                for (int i = 0; i < historial.Cantidad(); i++)
-                {
-                    Consola.Escribir((i + 1) + ". " + historial.Obtener(i));
-                }
+                MostrarLista(historial);
             }
 
             Consola.Pausa();
         }
 
-        // Muestra la ayuda de operadores, reglas y ejemplos válidos.
         private void MostrarAyuda()
         {
             Consola.LimpiarPantalla();
@@ -352,7 +311,6 @@ namespace SistemaExpresiones.Interfaz
             Consola.Pausa();
         }
 
-        // Verifica si existe un árbol cargado antes de usar opciones que lo requieren.
         private bool ExisteArbolCargado()
         {
             if (arbol == null || arbol.EstaVacio())
@@ -364,7 +322,6 @@ namespace SistemaExpresiones.Interfaz
             return true;
         }
 
-        // Muestra los elementos de una ListaManual usando numeración.
         private void MostrarLista(ListaManual lista)
         {
             if (lista == null || lista.EstaVacia())

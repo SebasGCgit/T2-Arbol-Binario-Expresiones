@@ -18,7 +18,7 @@ namespace SistemaExpresiones.Interfaz
     public class Consola
     {
         // ==========================================================
-        // Imprime un mensaje normal (sin formato especial)
+        // Mensaje normal
         // ==========================================================
         public static void Escribir(string mensaje)
         {
@@ -26,92 +26,145 @@ namespace SistemaExpresiones.Interfaz
         }
 
         // ==========================================================
-        // TODO 1 — EscribirTitulo(string titulo)
-        //
-        // Imprime el texto destacado como título.
-        // Puedes usar colores, bordes con caracteres o el estilo
-        // que prefieras. Este método lo usará el menú.
-        //
-        // Ejemplo de salida esperada:
-        // ══════════════════════════════
-        //   SISTEMA DE EXPRESIONES
-        // ══════════════════════════════
+        // TÍTULO
         // ==========================================================
         public static void EscribirTitulo(string titulo)
         {
-            // TODO 1: Dale formato al título como prefieras
-            Console.WriteLine(titulo);
+            Console.ForegroundColor = ConsoleColor.Cyan;
+
+            Console.WriteLine("══════════════════════════════════════════════════");
+            Console.WriteLine("   " + titulo.ToUpper());
+            Console.WriteLine("══════════════════════════════════════════════════");
+
+            Console.ResetColor();
         }
 
         // ==========================================================
-        // TODO 2 — EscribirError(string mensaje)
-        //
-        // Imprime un mensaje de error destacado.
-        // Sugerencia: usa Console.ForegroundColor = ConsoleColor.Red
-        //             y luego Console.ResetColor() al terminar.
+        // ERROR
         // ==========================================================
         public static void EscribirError(string mensaje)
         {
-            // TODO 2: Mostrar el mensaje como error (con color o símbolo)
-            Console.WriteLine("Error: " + mensaje);
+            Console.ForegroundColor = ConsoleColor.Red;
+
+            Console.WriteLine("ERROR: " + mensaje);
+
+            Console.ResetColor();
         }
 
         // ==========================================================
-        // TODO 3 — EscribirExito(string mensaje)
-        //
-        // Imprime un mensaje de éxito (verde o con símbolo ✓).
+        // ÉXITO
         // ==========================================================
         public static void EscribirExito(string mensaje)
         {
-            // TODO 3: Mostrar el mensaje como éxito
+            Console.ForegroundColor = ConsoleColor.Green;
+
             Console.WriteLine(mensaje);
+
+            Console.ResetColor();
         }
 
         // ==========================================================
-        // TODO 4 — EscribirSeparador()
-        //
-        // Imprime una línea separadora decorativa.
-        // Ejemplo: "──────────────────────────────"
+        // SEPARADOR
         // ==========================================================
         public static void EscribirSeparador()
         {
-            // TODO 4: Diseña el separador que más te guste
-            Console.WriteLine("------------------------------");
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+
+            Console.WriteLine("──────────────────────────────────────");
+
+            Console.ResetColor();
         }
 
         // ==========================================================
-        // TODO 5 — LimpiarPantalla()
-        //
-        // Limpia la consola para que el menú se vea ordenado.
-        // Usa Console.Clear() o simplemente imprime saltos de línea.
+        // LIMPIAR PANTALLA
         // ==========================================================
         public static void LimpiarPantalla()
         {
-            // TODO 5: Implementar limpieza de pantalla
             Console.Clear();
         }
 
         // ==========================================================
-        // TODO 6 — Pausa()
-        //
-        // Detiene el programa y espera que el usuario presione
-        // una tecla antes de continuar.
+        // PAUSA
         // ==========================================================
         public static void Pausa()
         {
-            // TODO 6: Implementar pausa
+            Console.ForegroundColor = ConsoleColor.Yellow;
+
             Console.WriteLine("\nPresione cualquier tecla para continuar...");
+
+            Console.ResetColor();
+
             Console.ReadKey(true);
         }
 
         // ==========================================================
-        // ÁREA LIBRE — Agrega los métodos que necesites
-        //
-        // Ejemplos de métodos que podrías agregar:
-        //   EscribirInfo(string)       → mensaje informativo
-        //   EscribirConColor(string, ConsoleColor) → color libre
-        //   EscribirArbol(Nodo)        → visualización del árbol
-        //   EscribirPasos(...)         → pasos de evaluación
+        // INFORMACIÓN
         // ==========================================================
+        public static void EscribirInfo(string mensaje)
+        {
+            Console.ForegroundColor = ConsoleColor.Blue;
+
+            Console.WriteLine("➜ " + mensaje);
+
+            Console.ResetColor();
+        }
+
+        // ==========================================================
+        // MENÚ
+        // ==========================================================
+        public static void EscribirMenu()
+        {
+            Console.ForegroundColor = ConsoleColor.Magenta;
+
+            Console.WriteLine("[1] Ingresar nueva expresión");
+            Console.WriteLine("[2] Visualizar árbol de expresión actual");
+            Console.WriteLine("[3] Evaluar expresión");
+            Console.WriteLine("[4] Convertir a notación Prefija");
+            Console.WriteLine("[5] Convertir a notación Postfija");
+            Console.WriteLine("[6] Mostrar altura del árbol");
+            Console.WriteLine("[7] Mostrar estadísticas del árbol");
+            Console.WriteLine("[8] Ver historial de expresiones");
+            Console.WriteLine("[9] Ayuda - Operadores y sintaxis válida");
+            Console.WriteLine("[0] Salir");
+
+            Console.ResetColor();
+        }
+
+        // ==========================================================
+        // PEDIR DATO
+        // ==========================================================
+        public static string LeerTexto(string mensaje)
+        {
+            Console.ForegroundColor = ConsoleColor.White;
+
+            Console.Write(mensaje);
+
+            Console.ResetColor();
+
+            return Console.ReadLine();
+        }
+
+        // ==========================================================
+        // PEDIR ENTERO VALIDADO
+        // ==========================================================
+        public static int LeerEntero(string mensaje)
+        {
+            int numero;
+            bool esValido;
+
+            do
+            {
+                Console.Write(mensaje);
+                esValido = int.TryParse(Console.ReadLine(), out numero);
+
+                if (!esValido)
+                {
+                    EscribirError("Debe ingresar un número entero válido.");
+                }
+
+            } while (!esValido);
+
+            return numero;
+        }
     }
 }
